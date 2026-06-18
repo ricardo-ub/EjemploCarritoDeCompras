@@ -8,6 +8,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -61,8 +62,14 @@ public class EliminarProductoView extends javax.swing.JInternalFrame {
     public void setTxtCodigo(JTextField txtCodigo) {
         this.txtCodigo = txtCodigo;
     }
-
+  
+    public void mostrarInformacion(String producto_eliminado_correctamente) {
+        JOptionPane.showMessageDialog(this, producto_eliminado_correctamente);
+    }
     
+    public int confirmarEliminacion() {
+        return JOptionPane.showConfirmDialog(this, "¿Está seguro de eliminar el producto?","Confirmar eliminación", JOptionPane.YES_NO_OPTION);
+    }
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -79,6 +86,12 @@ public class EliminarProductoView extends javax.swing.JInternalFrame {
         btnEliminar = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
 
+        setClosable(true);
+        setIconifiable(true);
+        setMaximizable(true);
+        setResizable(true);
+        setTitle("Ingrese el codigo para eliminar Producto");
+
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Eliminar"));
 
         lblCodigo.setText("Codigo:");
@@ -87,6 +100,7 @@ public class EliminarProductoView extends javax.swing.JInternalFrame {
 
         btnCancelar.setText("Cancelar");
         btnCancelar.setToolTipText("");
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -133,6 +147,10 @@ public class EliminarProductoView extends javax.swing.JInternalFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

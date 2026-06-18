@@ -6,6 +6,7 @@ package ec.edu.ups.carrito.views;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
@@ -102,7 +103,9 @@ public class ActualizarProductoView extends javax.swing.JInternalFrame {
         this.txtPrecio = txtPrecio;
     }
 
-    
+    public void mostrarInformacion(String mensaje){
+        JOptionPane.showMessageDialog(this, mensaje);
+    }
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -124,6 +127,12 @@ public class ActualizarProductoView extends javax.swing.JInternalFrame {
         btnCancelar = new javax.swing.JButton();
         btnActualizar = new javax.swing.JButton();
 
+        setClosable(true);
+        setIconifiable(true);
+        setMaximizable(true);
+        setResizable(true);
+        setTitle("Ingrese los datos del Producto para actualizar");
+
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Actualizar"));
 
         lblCodigo.setText("Codigo:");
@@ -135,9 +144,9 @@ public class ActualizarProductoView extends javax.swing.JInternalFrame {
         btnBuscar.setText("Buscar");
 
         btnCancelar.setText("Cancelar");
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
         btnActualizar.setText("Actualizar");
-        btnActualizar.setActionCommand("Actualizar");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -201,6 +210,9 @@ public class ActualizarProductoView extends javax.swing.JInternalFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnActualizar;

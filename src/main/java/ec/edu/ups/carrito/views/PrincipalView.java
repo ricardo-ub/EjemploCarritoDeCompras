@@ -5,6 +5,8 @@
 package ec.edu.ups.carrito.views;
 
 import ec.edu.ups.carrito.controllers.ProductoController;
+import ec.edu.ups.carrito.dao.ProductoDAO;
+import ec.edu.ups.carrito.dao.ProductoDAOMemoria;
 
 /**
  *
@@ -19,13 +21,20 @@ public class PrincipalView extends javax.swing.JFrame {
     private EliminarProductoView eliminarProductoView;
     private AgregarProductoCarritoView agregarProductoCarritoView;
     private EliminarProductoCarritoView eliminarProductoCarritoView;
+    private ProductoDAO productoDAO;
     
     /**
      * Creates new form PrincipalView
      */
     public PrincipalView() {
         initComponents();
+        crearProductoView = new CrearProductoView();
+        buscarProductoView = new BuscarProductoView();
+        actualizarProductoView = new ActualizarProductoView();
+        eliminarProductoView = new EliminarProductoView();
         
+        productoDAO = new ProductoDAOMemoria();
+        productoController = new ProductoController(crearProductoView, buscarProductoView, actualizarProductoView, eliminarProductoView, productoDAO);
     }
 
     /**
@@ -45,7 +54,7 @@ public class PrincipalView extends javax.swing.JFrame {
         actualizarProductoMenuItem = new javax.swing.JMenuItem();
         eliminarProductoMenuItem = new javax.swing.JMenuItem();
         carritoMenu = new javax.swing.JMenu();
-        agregarProductoMenuItem = new javax.swing.JMenuItem();
+        agregarProductoCarritoMenuItem = new javax.swing.JMenuItem();
         eliminarProductoCarritoMenuItem = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -60,10 +69,12 @@ public class PrincipalView extends javax.swing.JFrame {
 
         buscarProductoMenuItem.setMnemonic('s');
         buscarProductoMenuItem.setText("Buscar");
+        buscarProductoMenuItem.addActionListener(this::buscarProductoMenuItemActionPerformed);
         productoMenu.add(buscarProductoMenuItem);
 
         actualizarProductoMenuItem.setMnemonic('a');
         actualizarProductoMenuItem.setText("Actualizar");
+        actualizarProductoMenuItem.addActionListener(this::actualizarProductoMenuItemActionPerformed);
         productoMenu.add(actualizarProductoMenuItem);
 
         eliminarProductoMenuItem.setMnemonic('x');
@@ -76,13 +87,15 @@ public class PrincipalView extends javax.swing.JFrame {
         carritoMenu.setMnemonic('e');
         carritoMenu.setText("Carrito");
 
-        agregarProductoMenuItem.setMnemonic('t');
-        agregarProductoMenuItem.setText("Agregar");
-        carritoMenu.add(agregarProductoMenuItem);
+        agregarProductoCarritoMenuItem.setMnemonic('t');
+        agregarProductoCarritoMenuItem.setText("Agregar");
+        agregarProductoCarritoMenuItem.addActionListener(this::agregarProductoCarritoMenuItemActionPerformed);
+        carritoMenu.add(agregarProductoCarritoMenuItem);
 
         eliminarProductoCarritoMenuItem.setMnemonic('y');
         eliminarProductoCarritoMenuItem.setText("Eliminar");
         eliminarProductoCarritoMenuItem.setToolTipText("");
+        eliminarProductoCarritoMenuItem.addActionListener(this::eliminarProductoCarritoMenuItemActionPerformed);
         carritoMenu.add(eliminarProductoCarritoMenuItem);
 
         menuBar.add(carritoMenu);
@@ -104,55 +117,45 @@ public class PrincipalView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void eliminarProductoMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eliminarProductoMenuItemActionPerformed
-        if (eliminarProductoView == null || !eliminarProductoView.isVisible()) {
-            eliminarProductoView = new EliminarProductoView();
+        if (!eliminarProductoView.isVisible()) {
+            desktopPane.remove(eliminarProductoView);
             eliminarProductoView.setVisible(true);
             desktopPane.add(eliminarProductoView);
         }
     }//GEN-LAST:event_eliminarProductoMenuItemActionPerformed
 
     private void crearProductoMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crearProductoMenuItemActionPerformed
-        if (crearProductoView == null || !crearProductoView.isVisible()){
-            crearProductoView = new CrearProductoView();
+        if (!crearProductoView.isVisible()){
+            desktopPane.remove(crearProductoView);
             crearProductoView.setVisible(true);
             desktopPane.add(crearProductoView);   
-            productoController = new ProductoController(crearProductoView);
         }
     }//GEN-LAST:event_crearProductoMenuItemActionPerformed
-    
-    private void buscarProductoMenuItemActionPerformed(java.awt.event.ActionEvent evt) {
-        if (buscarProductoView == null || !buscarProductoView.isVisible()) {
-            buscarProductoView = new BuscarProductoView();
+
+    private void agregarProductoCarritoMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_agregarProductoCarritoMenuItemActionPerformed
+
+    }//GEN-LAST:event_agregarProductoCarritoMenuItemActionPerformed
+
+    private void buscarProductoMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscarProductoMenuItemActionPerformed
+        if (!buscarProductoView.isVisible()) {
+            desktopPane.remove(buscarProductoView);
             buscarProductoView.setVisible(true);
             desktopPane.add(buscarProductoView);
         }
-    }
-    
-    private void actualizarProductoMenuItemActionPerformed(java.awt.event.ActionEvent evt) {
-        if (actualizarProductoView == null || !actualizarProductoView.isVisible()) {
-            actualizarProductoView = new ActualizarProductoView();
+    }//GEN-LAST:event_buscarProductoMenuItemActionPerformed
+
+    private void actualizarProductoMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_actualizarProductoMenuItemActionPerformed
+        if (!actualizarProductoView.isVisible()) {
+            desktopPane.remove(actualizarProductoView);
             actualizarProductoView.setVisible(true);
             desktopPane.add(actualizarProductoView);
         }
-    }
-    
-    private void agregarProductoMenuItemActionPerformed(java.awt.event.ActionEvent evt) {
-        if (agregarProductoCarritoView == null || !agregarProductoCarritoView.isVisible()) {
-            agregarProductoCarritoView = new AgregarProductoCarritoView();
-            agregarProductoCarritoView.setVisible(true);
-            desktopPane.add(agregarProductoCarritoView);
-        }
-    }
-    
-    private void eliminarProductoCarritoMenuItemActionPerformed(java.awt.event.ActionEvent evt) {
-        if (eliminarProductoCarritoView == null || !eliminarProductoCarritoView.isVisible()) {
-            eliminarProductoCarritoView = new EliminarProductoCarritoView();
-            eliminarProductoCarritoView.setVisible(true);
-            desktopPane.add(eliminarProductoCarritoView);
-        }
-    }
+    }//GEN-LAST:event_actualizarProductoMenuItemActionPerformed
 
-    
+    private void eliminarProductoCarritoMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eliminarProductoCarritoMenuItemActionPerformed
+        
+    }//GEN-LAST:event_eliminarProductoCarritoMenuItemActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -190,7 +193,7 @@ public class PrincipalView extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuItem actualizarProductoMenuItem;
-    private javax.swing.JMenuItem agregarProductoMenuItem;
+    private javax.swing.JMenuItem agregarProductoCarritoMenuItem;
     private javax.swing.JMenuItem buscarProductoMenuItem;
     private javax.swing.JMenu carritoMenu;
     private javax.swing.JMenuItem crearProductoMenuItem;
