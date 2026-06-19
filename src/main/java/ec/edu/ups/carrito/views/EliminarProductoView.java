@@ -62,7 +62,7 @@ public class EliminarProductoView extends javax.swing.JInternalFrame {
     public void setTxtCodigo(JTextField txtCodigo) {
         this.txtCodigo = txtCodigo;
     }
-  
+
     public void mostrarInformacion(String producto_eliminado_correctamente) {
         JOptionPane.showMessageDialog(this, producto_eliminado_correctamente);
     }
