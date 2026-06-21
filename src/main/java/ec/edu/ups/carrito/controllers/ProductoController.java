@@ -10,8 +10,10 @@ import ec.edu.ups.carrito.views.ActualizarProductoView;
 import ec.edu.ups.carrito.views.BuscarProductoView;
 import ec.edu.ups.carrito.views.CrearProductoView;
 import ec.edu.ups.carrito.views.EliminarProductoView;
+import ec.edu.ups.carrito.views.ListarProductosView;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.List;
 import javax.swing.JOptionPane;
 
 /**
@@ -25,17 +27,20 @@ public class ProductoController {
     private BuscarProductoView buscarProductoView;
     private ActualizarProductoView actualizarProductoView;
     private EliminarProductoView eliminarProductoView;
+    private ListarProductosView listarProductosView;
 
-    public ProductoController(CrearProductoView crearProductoView, BuscarProductoView buscarProductoView,ActualizarProductoView actualizarProductoView, EliminarProductoView eliminarProductoView, ProductoDAO productoDAO) {
+    public ProductoController(CrearProductoView crearProductoView, BuscarProductoView buscarProductoView,ActualizarProductoView actualizarProductoView, EliminarProductoView eliminarProductoView,ListarProductosView listarProductosView, ProductoDAO productoDAO) {
         this.crearProductoView = crearProductoView;
         this.buscarProductoView = buscarProductoView;
         this.actualizarProductoView = actualizarProductoView;
         this.eliminarProductoView = eliminarProductoView;
+        this.listarProductosView = listarProductosView;
         this.productoDAO = productoDAO;
         configurarEventosCrearProducto();
         configurarEventosBuscarProducto();
         configurarEventosActualizarProducto();
         configurarEventosEliminarProducto();
+        configurarEventosListarProductos();
     }
 
     public void crearProducto() {
@@ -58,8 +63,7 @@ public class ProductoController {
     }
 
     public void buscarProducto() {
-        int codigo = Integer.parseInt(
-                buscarProductoView.getTxtCodigo().getText());
+        int codigo = Integer.parseInt(buscarProductoView.getTxtCodigo().getText());
         Producto producto = productoDAO.buscar(codigo);
         if (producto != null) {
             buscarProductoView.getTxtNombre().setText(producto.getNombre());
@@ -95,7 +99,7 @@ public class ProductoController {
 
         double precio = Double.parseDouble(actualizarProductoView.getTxtPrecio().getText());
         Producto producto = new Producto(codigo, nombre, precio);
-        productoDAO.actualizar(codigo, producto);
+        productoDAO.actualizar(producto);
         actualizarProductoView.mostrarInformacion("Producto actualizado correctamente");
     }
 
@@ -115,6 +119,17 @@ public class ProductoController {
     }
     
     
+    public void buscarProductoEliminar() {
+        int codigo = Integer.parseInt(eliminarProductoView.getTxtCodigo().getText());
+        Producto producto = productoDAO.buscar(codigo);
+        if (producto != null) {
+            eliminarProductoView.getTxtNombre().setText(producto.getNombre());
+            eliminarProductoView.getTxtPrecio().setText(String.valueOf(producto.getPrecio()));
+        } else {
+            eliminarProductoView.mostrarInformacion("Producto no encontrado");
+        }
+    }
+    
     public void eliminarProducto(){
         int codigo = Integer.parseInt(eliminarProductoView.getTxtCodigo().getText());
         int opcion = eliminarProductoView.confirmarEliminacion();
@@ -126,11 +141,32 @@ public class ProductoController {
     }
     
     public void configurarEventosEliminarProducto(){
+        eliminarProductoView.getBtnBuscar().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                buscarProductoEliminar();
+            }
+        });
         eliminarProductoView.getBtnEliminar().addActionListener(new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            eliminarProducto();
-        }
-    });
-}
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                eliminarProducto();
+            }
+        });
+    }
+
+    public void listarProductos(){
+        List<Producto> productos = productoDAO.listar();
+        listarProductosView.cargarDatos(productos);
+        
+    }
+    
+    public void configurarEventosListarProductos() {
+        listarProductosView.getBtnListar().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                listarProductos();
+            }
+        });
+    }
 }
